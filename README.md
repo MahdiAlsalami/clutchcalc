@@ -49,3 +49,40 @@ You enter a player, their opponent, and a line (e.g., *LeBron James – 25 point
 ```bash
 git clone https://github.com/MahdiAlsalami/clutchcalc.git
 cd clutchcalc
+```
+
+### 2️⃣ Install frontend dependencies
+```bash
+npm install
+```
+
+### 3️⃣ Start the analyzer API
+```bash
+cd analyzer
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+The analyzer runs on `http://127.0.0.1:8000`.
+
+### 4️⃣ Start the Next.js app
+Open a second terminal from the project root:
+
+```bash
+npm run dev
+```
+
+The frontend runs on `http://localhost:3000`.
+
+---
+
+## 📂 Project Structure
+
+| Path | Purpose |
+|------|---------|
+| `app/` | Next.js app routes and page UI |
+| `components/` | Reusable React components |
+| `lib/` | Shared app utilities and API helpers |
+| `analyzer/` | FastAPI service for NBA prop analysis |
